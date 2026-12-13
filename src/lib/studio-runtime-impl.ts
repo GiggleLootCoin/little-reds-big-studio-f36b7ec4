@@ -44,10 +44,6 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 function spaceId(space: string) {
   return space.replace(/^https?:\/\/huggingface\.co\/spaces\//, "").replace(/\/$/, "");
 }
-function spaceOrigin(space: string) {
-  const id = spaceId(space);
-  return "https://" + id.replace(/\\//g, "-").replace(/[^a-zA-Z0-9-]/g, "-") + ".hf.space";
-}
 function endpoints(api: Api) {
   return { ...(api.named_endpoints ?? {}), ...(api.unnamed_endpoints ?? {}) };
 }
