@@ -95,7 +95,7 @@ export function BuddyLiveChat() {
       const w = window as typeof window & { __buddyLocalBrainResult?: (text: string) => void; __buddyLocalBrainError?: (message: string) => void };
       const oldResult = w.__buddyLocalBrainResult, oldError = w.__buddyLocalBrainError;
       const timer = window.setTimeout(() => { w.__buddyLocalBrainResult = oldResult; w.__buddyLocalBrainError = oldError; reject(new Error("Local Buddy brain timed out.")); }, 90000);
-      w.__buddyLocalBrainResult = (text) => { window.clearTimeout(timer); w.__buddyLocalBrainResult = oldResult; w.__buddyLocalBrainError = oldError; const clean = String(text || "").trim(); clean ? resolve(clean) : reject(new Error("Local Buddy brain returned an empty response.")); };
+      w.__buddyLocalBrainResult = (text) => { window.clearTimeout(timer); w.__buddyLocalBrainResult = oldResult; w.__buddyLocalBrainError = oldError; const clean = String(text || "").trim(); if (clean) resolve(clean); else reject(new Error("Local Buddy brain returned an empty response.")); };
       w.__buddyLocalBrainError = (message) => { window.clearTimeout(timer); w.__buddyLocalBrainResult = oldResult; w.__buddyLocalBrainError = oldError; reject(new Error(String(message || "Local Buddy brain failed."))); };
       try { bridge.localBrainChat?.(prompt, systemPrompt, 250); } catch (error) { window.clearTimeout(timer); w.__buddyLocalBrainResult = oldResult; w.__buddyLocalBrainError = oldError; reject(error instanceof Error ? error : new Error(String(error))); }
     });
