@@ -2,7 +2,7 @@ name: Official Station Contract
 
 on:
   push:
-    branches: [feature/official-station]
+    branches: [feature/official-station, "fix/studio-ci-and-buddy-scope-20261213"]
   pull_request:
     branches: [main]
 
