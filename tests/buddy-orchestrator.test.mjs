@@ -13,7 +13,7 @@ test("Buddy maps writing to the chat capability and voice to TTS", () => {
 
 test("the free route registry exposes actual candidates for writing and TTS", () => {
   assert.match(runners, /capabilities:\s*\["chat"/);
-  assert.match(runners, /capabilities:\s*\["tts"\]/);
+  assert.match(runners, /capabilities:\s*\[[^\]]*"tts"[^\]]*\]/);
 });
 
 test("Buddy never falls back from the free-only router to an undeclared paid provider", () => {
