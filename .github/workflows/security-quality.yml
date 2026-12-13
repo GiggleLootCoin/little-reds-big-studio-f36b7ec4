@@ -31,9 +31,6 @@ jobs:
         run: npx prettier --write .
       - name: Prettier check
         run: npx prettier --check .
-      - name: Inspect formatted Buddy source around lint failure
-        run: nl -ba src/components/studio/BuddyLiveChat.tsx | sed -n "215,230p"
-
       - name: ESLint
         run: npm run lint
       - name: Buddy regression tests
