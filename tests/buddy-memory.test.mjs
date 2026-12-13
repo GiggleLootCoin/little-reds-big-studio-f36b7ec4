@@ -27,6 +27,10 @@ test("persists memories in localStorage and exposes them as model context", () =
   rememberUserMessage("Call me Red.");
   rememberUserMessage("I like making music.");
   const context = buildBuddyMemoryContext();
+  const memoryOnly = buildBuddyMemoryContext(false);
+  assert.match(context, /You are Buddy/i);
+  assert.doesNotMatch(memoryOnly, /You are Buddy/i);
+  assert.match(memoryOnly, /Name: Red/i);
   assert.match(context, /Name: Red/i);
   assert.match(context, /I like making music/i);
   delete globalThis.window;

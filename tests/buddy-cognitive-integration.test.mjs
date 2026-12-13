@@ -8,7 +8,7 @@ const chat = await readFile("src/components/studio/BuddyLiveChat.tsx", "utf8");
 test("Buddy's runtime memory context imports the canonical cognitive system prompt", () => {
   assert.match(memory, /buddy-agent/);
   assert.match(memory, /buildAgentSystemPrompt/);
-  assert.match(memory, /const cognitiveContext = buildAgentSystemPrompt\(\)/);
+  assert.match(memory, /const cognitiveContext = includeAgentPrompt \? buildAgentSystemPrompt\(\) : ""/);
 });
 
 test("Buddy chat still sends an explicit system message before user content", () => {

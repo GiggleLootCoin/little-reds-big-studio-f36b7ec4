@@ -27,7 +27,7 @@ test("voice capture uses on-device final speech transcript before remote transcr
   assert.match(chat, /const fastTranscript = nativeTranscript\.current\.trim\(\)/);
   assert.match(chat, /if \(fastTranscript\) \{ setTranscript\(fastTranscript\); void answer\(fastTranscript, true\)/);
   assert.match(chat, /else if \(b\.size\) void stt\(b\)/);
-  assert.match(chat, /startNativeSpeech\(\); if \(isLive\) monitor\(s\)/);
+  assert.match(chat, /if \(isLive\) \{ startNativeSpeech\(\); monitor\(s\); \}/);
 });
 
 test("live and tap-to-talk gestures unlock audio before asynchronous microphone work", () => {

@@ -11,7 +11,8 @@ test("Buddy chat external fallbacks have one abortable timeout per request", () 
   assert.match(server, /finally \{\s*clearTimeout\(timer\)/);
 });
 
-test("Buddy chat stays on the bounded server fallback chain and exits its loading state", () => {
-  assert.match(runtime, /prepared\.capability !== "chat" \|\| provider\.url\.startsWith\("\/api\/ai\/chat"\)/);
+test("Buddy chat uses a bounded free-route timeout and advances through fallbacks", () => {
   assert.match(runtime, /prepared\.capability === "chat"\s*\? 18000/);
+  assert.match(runtime, /const result = await Promise\.race\(\[/);
+  assert.match(runtime, /failures\.push\(/);
 });

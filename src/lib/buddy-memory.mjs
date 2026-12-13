@@ -67,8 +67,8 @@ export function rememberUserMessage(text) {
   return result;
 }
 
-export function buildBuddyMemoryContext() {
-  const cognitiveContext = buildAgentSystemPrompt();
+export function buildBuddyMemoryContext(includeAgentPrompt = true) {
+  const cognitiveContext = includeAgentPrompt ? buildAgentSystemPrompt() : "";
   const memories = loadBuddyMemories();
   const memoryContext = memories.length
     ? [
@@ -77,7 +77,7 @@ export function buildBuddyMemoryContext() {
         "Use this memory naturally when relevant. Do not invent additional memories.",
       ].join("\n")
     : "";
-  return memoryContext ? `${cognitiveContext}\n\n${memoryContext}` : cognitiveContext;
+  return [cognitiveContext, memoryContext].filter(Boolean).join("\n\n");
 }
 
 export function clearBuddyMemories() {

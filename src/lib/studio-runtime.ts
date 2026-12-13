@@ -405,12 +405,12 @@ export async function runStudioJob(
   if (capability === "chat") {
     const prompt = String(preparedInput.prompt ?? preparedInput.text ?? "").trim();
     if (prompt) rememberUserMessage(prompt);
-    const memory = buildBuddyMemoryContext();
+    const existing = Array.isArray(preparedInput.messages) ? preparedInput.messages : [];
+    const systemIndex = existing.findIndex(
+      (message) => message && typeof message === "object" && (message as Record<string, unknown>).role === "system",
+    );
+    const memory = buildBuddyMemoryContext(systemIndex < 0);
     if (memory) {
-      const existing = Array.isArray(preparedInput.messages) ? preparedInput.messages : [];
-      const systemIndex = existing.findIndex(
-        (message) => message && typeof message === "object" && (message as Record<string, unknown>).role === "system",
-      );
       const messages = [...existing];
       if (systemIndex >= 0) {
         const current = messages[systemIndex] as Record<string, unknown>;

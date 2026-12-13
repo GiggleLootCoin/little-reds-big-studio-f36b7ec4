@@ -1,21 +1,14 @@
-# Known Issues / Verification Gaps
+# Known issues — refreshed 2026-12-13
 
-## Open — membership webhook
+See [COMPLETION-AUDIT-2026-12-13.md](./COMPLETION-AUDIT-2026-12-13.md) for the full evidence and repair history.
 
-The Buy Me a Coffee signed webhook/entitlement path is implemented, but the live production value of `BMAC_WEBHOOK_SECRET` has not been independently verified from the repository. Do not claim the membership flow is fully production-verified until a real signed webhook test succeeds.
+1. Cloudflare Worker/Workers AI and Hugging Face/Gradio dependencies remain in the runtime despite the user's earlier instruction not to rely on those services. Automatic Cloudflare deployment is disabled, but the application architecture still needs migration.
+2. Android APK CI now passes, but installation and operation on the target Samsung Android device have not been verified.
+3. Local GGUF model download/load/performance/offline operation is unverified on device; the current model URL is hosted on Hugging Face.
+4. Red reference-audio cloning uses a hosted Qwen3-TTS route and has not been verified in the installed APK.
+5. Buddy memory is local to the app/browser storage; cross-device/account sync is not implemented/verified.
+6. Actual generated music-video audio-stream validation and membership/email idempotency still need end-to-end verification (issue #64).
+7. Android hands-free voice loop still requires physical-device testing (issue #7).
+8. Old pull requests were closed as superseded without merging; retained branches can be reopened. PRs #161 and #162 remain for separate verification/comparison; PR #163 contains current repairs.
 
-## Open — Android runtime
-
-CI/build success does not prove microphone, hands-free Buddy, authentication, or generation works on an Android device/browser. Perform an Android smoke test covering sign-in, microphone permission, Buddy speech loop, a real generation request and returned artifact validation.
-
-## Conditional — public AI routes
-
-Free public GPU endpoints can queue, rate-limit, change schemas or temporarily fail. Buddy must treat them as replaceable candidates and fall back when validation fails.
-
-## Closed historical dead end — stale hosted logo metadata
-
-Obsolete hosted logo metadata caused production asset failures. Local/public repository assets now provide the Studio branding; do not reintroduce the old dependency.
-
-## Rule
-
-When an issue is resolved, record the evidence and date rather than deleting the history. When an approach fails, record why so future agents do not repeat it.
+Do not represent any of the above as complete based solely on static tests or CI.

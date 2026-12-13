@@ -3,7 +3,7 @@ name: Free Open Validation
 # Includes the persistent Buddy-memory regression suite.
 on:
   push:
-    branches: [main, production-integration]
+    branches: [main, production-integration, "fix/studio-ci-and-buddy-scope-20261213"]
   pull_request:
     branches: [main]
   workflow_dispatch:
