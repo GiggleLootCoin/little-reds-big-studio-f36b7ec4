@@ -18,6 +18,8 @@ env:
 
 jobs:
   deploy:
+    # Pull requests must never publish unreviewed code to the live Worker.
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
