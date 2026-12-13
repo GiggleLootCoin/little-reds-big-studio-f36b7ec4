@@ -170,7 +170,7 @@ export function BuddyLiveChat() {
           });
         } catch (e) {
           setStatus(e instanceof Error ? e.message : "Buddy could not read the microphone recording.");
-          if (liveRef.current) setTimeout(() => void beginLive(), 300);
+          if (liveRef.current) setTimeout(() => void beginLiveRef.current(), 300);
         }
       };
     }
